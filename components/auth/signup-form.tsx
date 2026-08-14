@@ -14,11 +14,14 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
+type Role = "USER" | "AGENT" | "HOMEOWNER"
+
 export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
   const router = useRouter()
+  const [role, setRole] = useState<Role>("USER")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -43,15 +46,16 @@ export function SignupForm({
         name,
         email,
         password,
-        callbackURL: "/dashboard",
-      },
+        role,
+        callbackURL: "/onboarding",
+      } as Parameters<typeof signUp.email>[0],
       {
         onRequest: () => {
           setLoading(true)
         },
         onSuccess: () => {
           setLoading(false)
-          router.push("/dashboard")
+          router.push("/onboarding")
           router.refresh()
         },
         onError: (ctx) => {
@@ -66,7 +70,7 @@ export function SignupForm({
     setError(null)
     await signIn.social({
       provider,
-      callbackURL: "/dashboard",
+      callbackURL: "/onboarding",
     })
   }
 
@@ -78,9 +82,9 @@ export function SignupForm({
     >
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">Create your account</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
           <p className="text-sm text-balance text-muted-foreground">
-            Fill in the form below to create your account
+            Select your account type to get started
           </p>
         </div>
 
@@ -89,6 +93,60 @@ export function SignupForm({
             {error}
           </div>
         )}
+
+        {/* Role Selection Cards */}
+        <div className="space-y-2">
+          <FieldLabel>Account Type</FieldLabel>
+          <div className="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={() => setRole("USER")}
+              className={cn(
+                "flex flex-col items-center justify-center p-3 rounded-lg border text-xs font-medium transition-all gap-1 text-center",
+                role === "USER"
+                  ? "border-primary bg-primary/10 text-primary ring-1 ring-primary"
+                  : "border-border hover:bg-muted text-muted-foreground"
+              )}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+              </svg>
+              <span>Buyer / Tenant</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setRole("AGENT")}
+              className={cn(
+                "flex flex-col items-center justify-center p-3 rounded-lg border text-xs font-medium transition-all gap-1 text-center",
+                role === "AGENT"
+                  ? "border-primary bg-primary/10 text-primary ring-1 ring-primary"
+                  : "border-border hover:bg-muted text-muted-foreground"
+              )}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+              </svg>
+              <span>Real Estate Agent</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setRole("HOMEOWNER")}
+              className={cn(
+                "flex flex-col items-center justify-center p-3 rounded-lg border text-xs font-medium transition-all gap-1 text-center",
+                role === "HOMEOWNER"
+                  ? "border-primary bg-primary/10 text-primary ring-1 ring-primary"
+                  : "border-border hover:bg-muted text-muted-foreground"
+              )}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+              </svg>
+              <span>Homeowner</span>
+            </button>
+          </div>
+        </div>
 
         <Field>
           <FieldLabel htmlFor="name">Full Name</FieldLabel>
@@ -113,10 +171,6 @@ export function SignupForm({
             required
             className="bg-background"
           />
-          <FieldDescription>
-            We&apos;ll use this to contact you. We will not share your email
-            with anyone else.
-          </FieldDescription>
         </Field>
         <Field>
           <FieldLabel htmlFor="password">Password</FieldLabel>
@@ -140,11 +194,10 @@ export function SignupForm({
             required
             className="bg-background"
           />
-          <FieldDescription>Please confirm your password.</FieldDescription>
         </Field>
         <Field>
           <Button type="submit" disabled={loading} className="w-full">
-            {loading ? "Creating Account..." : "Create Account"}
+            {loading ? "Creating Account..." : `Continue as ${role === "USER" ? "Buyer/Tenant" : role === "AGENT" ? "Agent" : "Homeowner"}`}
           </Button>
         </Field>
         <FieldSeparator>Or continue with</FieldSeparator>

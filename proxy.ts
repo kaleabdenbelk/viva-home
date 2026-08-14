@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 
-const protectedRoutes = ["/dashboard"]
+const protectedRoutes = ["/dashboard", "/onboarding"]
 const authRoutes = ["/sign-in", "/sign-up"]
 
 export default async function proxy(request: NextRequest) {

@@ -23,10 +23,56 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
+  userProfile      UserProfile?
+  agentProfile     AgentProfile?
+  homeownerProfile HomeownerProfile?
+
   sessions      Session[]
   accounts      Account[]
 
   @@map("user")
+}
+
+model UserProfile {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  age           Int?
+  gender        String?
+  lookingFor    String?   // Buy, Rent, Invest
+  priceRangeMin Int?
+  priceRangeMax Int?
+  preferredCity String?
+  completedAt   DateTime?
+
+  @@map("user_profile")
+}
+
+model AgentProfile {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agencyName      String?
+  licenseNumber   String?
+  experienceYears Int?
+  specialization  String?   // Residential, Commercial, Luxury
+  activeListings  Int?
+  completedAt     DateTime?
+
+  @@map("agent_profile")
+}
+
+model HomeownerProfile {
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  propertyType   String?   // Apartment, Villa, Townhouse
+  intent         String?   // Selling, Renting out, Valuing
+  location       String?
+  estimatedValue Int?
+  completedAt    DateTime?
+
+  @@map("homeowner_profile")
 }
 
 model Session {
