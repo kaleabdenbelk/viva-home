@@ -1,24 +1,56 @@
+import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
-import { auth } from "@/lib/auth"
-import { cache } from "react"
+import { prisma } from "@/lib/prisma"
 
-export const verifySession = cache(async () => {
-  const reqHeaders = await headers()
+export async function getOnboardingStatus() {
   const session = await auth.api.getSession({
-    headers: reqHeaders,
+    headers: await headers(),
   })
 
-  if (!session) {
+  if (!session || !session.user) {
+    return { isAuthenticated: false, isCompleted: false, user: null, role: null, session: null }
+  }
+
+  const userId = session.user.id
+  const role = (session.user as { role?: string }).role || "USER"
+
+  let isCompleted = false
+
+  if (role === "AGENT") {
+    const profile = await prisma.agentProfile.findUnique({ where: { userId } })
+    isCompleted = Boolean(profile?.completedAt)
+  } else if (role === "HOMEOWNER") {
+    const profile = await prisma.homeownerProfile.findUnique({ where: { userId } })
+    isCompleted = Boolean(profile?.completedAt)
+  } else {
+    const profile = await prisma.userProfile.findUnique({ where: { userId } })
+    isCompleted = Boolean(profile?.completedAt)
+  }
+
+  return {
+    isAuthenticated: true,
+    isCompleted,
+    user: session.user,
+    role,
+    session: session.session,
+  }
+}
+
+export async function verifySession() {
+  const status = await getOnboardingStatus()
+
+  if (!status.isAuthenticated || !status.user || !status.session) {
     redirect("/sign-in")
   }
 
-  return session
-})
+  if (!status.isCompleted) {
+    redirect("/onboarding")
+  }
 
-export const getOptionalSession = cache(async () => {
-  const reqHeaders = await headers()
-  return await auth.api.getSession({
-    headers: reqHeaders,
-  })
-})
+  return {
+    user: status.user,
+    session: status.session,
+    role: status.role,
+  }
+}

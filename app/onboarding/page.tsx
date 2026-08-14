@@ -1,15 +1,16 @@
-import { auth } from "@/lib/auth"
-import { headers } from "next/headers"
 import { redirect } from "next/navigation"
+import { getOnboardingStatus } from "@/lib/dal"
 import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard"
 
 export default async function OnboardingPage() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
+  const status = await getOnboardingStatus()
 
-  if (!session || !session.user) {
+  if (!status.isAuthenticated || !status.user) {
     redirect("/sign-in")
+  }
+
+  if (status.isCompleted) {
+    redirect("/dashboard")
   }
 
   return (
@@ -23,8 +24,8 @@ export default async function OnboardingPage() {
 
       <OnboardingWizard
         user={{
-          ...session.user,
-          role: session.user.role || "USER",
+          ...status.user,
+          role: status.role || "USER",
         }}
       />
     </main>
