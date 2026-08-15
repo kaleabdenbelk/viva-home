@@ -8,136 +8,166 @@
   --font-sans: var(--font-josefin), sans-serif;
   --font-serif: var(--font-crimson), serif;
   --font-heading: var(--font-josefin), sans-serif;
+  /* ─── Viva Homes Brand Palette ─────────────────────────── */
+  /* Navy / Dark Surfaces */
+  --color-navy-950:  #0c0f1f;
+  --color-navy-900:  #12152b;
+  --color-navy-800:  #181c35;
+  --color-navy-700:  #1c2040;
+  --color-navy-600:  #222749;
+  --color-navy-500:  #2a2f52;
 
-  /* Architectural Prestige Color Tokens */
-  --color-surface: #fcf9f4;
-  --color-surface-dim: #dcdad5;
-  --color-surface-bright: #fcf9f4;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f6f3ee;
-  --color-surface-container: #f0ede9;
-  --color-surface-container-high: #ebe8e3;
-  --color-surface-container-highest: #e5e2dd;
-  --color-on-surface: #1c1c19;
-  --color-on-surface-variant: #46464d;
-  --color-inverse-surface: #31302d;
-  --color-inverse-on-surface: #f3f0eb;
-  --color-outline: #77767d;
-  --color-outline-variant: #c7c5cd;
-  --color-surface-tint: #5a5d75;
-  --color-primary: #000000;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #171a2f;
-  --color-on-primary-container: #80829b;
-  --color-inverse-primary: #c3c4e0;
-  --color-secondary: #7d571d;
-  --color-on-secondary: #ffffff;
-  --color-secondary-container: #ffcc87;
-  --color-on-secondary-container: #7a541a;
-  --color-tertiary: #000000;
-  --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #281800;
-  --color-on-tertiary-container: #a37d44;
-  --color-error: #ba1a1a;
-  --color-on-error: #ffffff;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #93000a;
-  --color-primary-fixed: #dfe0fd;
-  --color-primary-fixed-dim: #c3c4e0;
-  --color-on-primary-fixed: #171a2f;
-  --color-on-primary-fixed-variant: #43455c;
-  --color-secondary-fixed: #ffddb4;
-  --color-secondary-fixed-dim: #f0be7a;
-  --color-on-secondary-fixed: #291800;
-  --color-on-secondary-fixed-variant: #624005;
-  --color-tertiary-fixed: #ffddb0;
-  --color-tertiary-fixed-dim: #ecbf7f;
-  --color-on-tertiary-fixed: #281800;
-  --color-on-tertiary-fixed-variant: #5f410c;
-  --color-background: #fcf9f4;
-  --color-on-background: #1c1c19;
-  --color-surface-variant: #e5e2dd;
-  --color-abyss: #171a2f;
+  /* Elevated card surfaces */
+  --color-surface:           #1c1f30;
+  --color-surface-dim:       #161928;
+  --color-surface-bright:    #222640;
+  --color-surface-elevated:  #202438;
 
-  /* Standard shadcn bridge */
-  --color-border: #c7c5cd;
-  --color-input: #c7c5cd;
-  --color-ring: #7d571d;
-  --color-foreground: #1c1c19;
-  --color-muted: #f0ede9;
-  --color-muted-foreground: #46464d;
-  --color-accent: #f0ede9;
-  --color-accent-foreground: #1c1c19;
-  --color-popover: #fcf9f4;
-  --color-popover-foreground: #1c1c19;
-  --color-card: #ffffff;
-  --color-card-foreground: #1c1c19;
+  /* Gold Accent System */
+  --color-gold-900:   #4a3200;
+  --color-gold-800:   #6b4a05;
+  --color-gold-700:   #8a6520;
+  --color-gold-600:   #a37d38;
+  --color-gold-500:   #c9a84c;   /* Primary brand gold */
+  --color-gold-400:   #d9bc70;
+  --color-gold-300:   #e8c97a;
+  --color-gold-200:   #f0dca0;
+  --color-gold-100:   #f8f0d8;
+
+  /* Foreground / Text */
+  --color-cream:       #f5f0e8;
+  --color-cream-dim:   #d8d0c4;
+  --color-warm-grey:   #9a9690;
+  --color-warm-grey-dark: #5c5850;
+
+  /* Semantic */
+  --color-error:       #c0392b;
+  --color-error-light: #f5b7b1;
+
+  /* Design system bridge tokens */
+  --color-background:          #12152b;
+  --color-on-background:       #f5f0e8;
+  --color-primary:             #c9a84c;
+  --color-on-primary:          #12152b;
+  --color-primary-container:   #1c2040;
+  --color-on-primary-container: #e8c97a;
+  --color-secondary:           #e8c97a;
+  --color-on-secondary:        #12152b;
+  --color-tertiary:            #a37d38;
+  --color-surface-variant:     #222749;
+  --color-on-surface:          #f5f0e8;
+  --color-on-surface-variant:  #9a9690;
+  --color-outline:             #2a2f4a;
+  --color-outline-variant:     #1e2340;
+  --color-inverse-surface:     #f5f0e8;
+  --color-inverse-on-surface:  #12152b;
+  --color-abyss:               #0c0f1f;
+
+  /* shadcn bridge */
+  --color-border:              #2a2f4a;
+  --color-input:               #222749;
+  --color-ring:                #c9a84c;
+  --color-foreground:          #f5f0e8;
+  --color-muted:               #1c2040;
+  --color-muted-foreground:    #9a9690;
+  --color-accent:              #1c2040;
+  --color-accent-foreground:   #f5f0e8;
+  --color-popover:             #1c1f30;
+  --color-popover-foreground:  #f5f0e8;
+  --color-card:                #1c1f30;
+  --color-card-foreground:     #f5f0e8;
 
   /* Border Radius Tokens */
-  --radius: 0.625rem;
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --radius:     0.625rem;
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ─── Default (Dark / Navy) — Brand-primary mode ─────────── */
 :root {
-  --background: #fcf9f4;
-  --foreground: #1c1c19;
-  --card: #ffffff;
-  --card-foreground: #1c1c19;
-  --popover: #fcf9f4;
-  --popover-foreground: #1c1c19;
-  --primary: #000000;
-  --primary-foreground: #ffffff;
-  --secondary: #7d571d;
-  --secondary-foreground: #ffffff;
-  --muted: #f0ede9;
-  --muted-foreground: #46464d;
-  --accent: #f0ede9;
-  --accent-foreground: #1c1c19;
-  --destructive: #ba1a1a;
-  --destructive-foreground: #ffffff;
-  --border: #c7c5cd;
-  --input: #c7c5cd;
-  --ring: #7d571d;
-  --radius: 0.625rem;
+  --background:              #12152b;
+  --foreground:              #f5f0e8;
+  --card:                    #1c1f30;
+  --card-foreground:         #f5f0e8;
+  --popover:                 #1c1f30;
+  --popover-foreground:      #f5f0e8;
+  --primary:                 #c9a84c;
+  --primary-foreground:      #12152b;
+  --secondary:               #e8c97a;
+  --secondary-foreground:    #12152b;
+  --muted:                   #1c2040;
+  --muted-foreground:        #9a9690;
+  --accent:                  #222749;
+  --accent-foreground:       #f5f0e8;
+  --destructive:             #c0392b;
+  --destructive-foreground:  #f5f0e8;
+  --border:                  #2a2f4a;
+  --input:                   #222749;
+  --ring:                    #c9a84c;
+  --radius:                  0.625rem;
 }
 
+/* ─── Dark class (same as :root — preserves next-themes compatibility) */
 .dark {
-  --background: #171a2f;
-  --foreground: #f3f0eb;
-  --card: #1c1c19;
-  --card-foreground: #f3f0eb;
-  --popover: #1c1c19;
-  --popover-foreground: #f3f0eb;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  --secondary: #ffcc87;
-  --secondary-foreground: #291800;
-  --muted: #31302d;
-  --muted-foreground: #c7c5cd;
-  --accent: #31302d;
-  --accent-foreground: #f3f0eb;
-  --destructive: #ffdad6;
-  --destructive-foreground: #93000a;
-  --border: #46464d;
-  --input: #46464d;
-  --ring: #ffcc87;
-  --radius: 0.625rem;
+  --background:              #12152b;
+  --foreground:              #f5f0e8;
+  --card:                    #1c1f30;
+  --card-foreground:         #f5f0e8;
+  --popover:                 #1c1f30;
+  --popover-foreground:      #f5f0e8;
+  --primary:                 #c9a84c;
+  --primary-foreground:      #12152b;
+  --secondary:               #e8c97a;
+  --secondary-foreground:    #12152b;
+  --muted:                   #1c2040;
+  --muted-foreground:        #9a9690;
+  --accent:                  #222749;
+  --accent-foreground:       #f5f0e8;
+  --destructive:             #c0392b;
+  --destructive-foreground:  #f5f0e8;
+  --border:                  #2a2f4a;
+  --input:                   #222749;
+  --ring:                    #c9a84c;
+  --radius:                  0.625rem;
 }
 
-/* Base resets */
+/* ─── Light mode (optional toggle) — warm parchment daylight ─ */
+.light {
+  --background:              #f5f0e8;
+  --foreground:              #12152b;
+  --card:                    #ffffff;
+  --card-foreground:         #12152b;
+  --popover:                 #ffffff;
+  --popover-foreground:      #12152b;
+  --primary:                 #8a6520;
+  --primary-foreground:      #f5f0e8;
+  --secondary:               #c9a84c;
+  --secondary-foreground:    #12152b;
+  --muted:                   #ede8df;
+  --muted-foreground:        #5c5850;
+  --accent:                  #f5ecd5;
+  --accent-foreground:       #12152b;
+  --destructive:             #c0392b;
+  --destructive-foreground:  #ffffff;
+  --border:                  #d8d0c4;
+  --input:                   #d8d0c4;
+  --ring:                    #c9a84c;
+  --radius:                  0.625rem;
+}
+
+/* ─── Base resets ────────────────────────────────────────── */
 @layer base {
   * {
-    border-color: var(--color-outline-variant);
+    border-color: var(--border);
   }
   body {
-    background-color: var(--color-background);
-    color: var(--color-on-background);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-serif);
     font-size: 16px;
     line-height: 1.6;
@@ -146,15 +176,18 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-sans);
   }
+  /* Hide scrollbar for filter chip rows */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
-/* Typographic Utility Classes */
+/* ─── Typography Scale ───────────────────────────────────── */
 .text-display-lg {
   font-family: var(--font-sans);
   font-size: 64px;
   font-weight: 200;
   line-height: 1.1;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
 }
 
 .text-display-md {
@@ -162,7 +195,7 @@
   font-size: 48px;
   font-weight: 300;
   line-height: 1.2;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 .text-headline-lg {
@@ -170,12 +203,12 @@
   font-size: 32px;
   font-weight: 300;
   line-height: 1.3;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 @media (max-width: 768px) {
   .text-headline-lg {
-    font-size: 28px;
+    font-size: 26px;
   }
 }
 
@@ -197,7 +230,7 @@
 
 .text-label-caps {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.0;
   letter-spacing: 0.2em;
@@ -206,39 +239,46 @@
 
 .text-button-label {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.0;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
-/* Gold Gradient & Metal Reflection Utilities */
+/* ─── Gold Gradient Utilities ────────────────────────────── */
 .bg-gold-gradient {
-  background: linear-gradient(45deg, #7d571d 0%, #a37d44 50%, #ffcc87 100%);
+  background: linear-gradient(135deg, #6b4a05 0%, #c9a84c 50%, #e8c97a 100%);
 }
 
 .text-gold-gradient {
-  background: linear-gradient(45deg, #7d571d 0%, #a37d44 50%, #ffcc87 100%);
+  background: linear-gradient(135deg, #8a6520 0%, #c9a84c 45%, #e8c97a 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.border-gold-gradient {
-  border-image: linear-gradient(45deg, #7d571d, #ffcc87) 1;
+.border-gold {
+  border-color: #c9a84c;
 }
 
-/* Architectural Soft Hover Float (Abyss shadow) */
+/* ─── Architectural Shadows ──────────────────────────────── */
 .shadow-architectural {
-  box-shadow: 0 30px 60px -12px rgba(23, 26, 47, 0.08);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5),
+              0 4px 16px -4px rgba(0, 0, 0, 0.3);
 }
 
 .shadow-architectural-lg {
-  box-shadow: 0 40px 80px -15px rgba(23, 26, 47, 0.12);
+  box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.6),
+              0 8px 24px -6px rgba(0, 0, 0, 0.4);
 }
 
-/* Transitions */
+.shadow-gold-glow {
+  box-shadow: 0 0 24px rgba(201, 168, 76, 0.15),
+              0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Transitions ────────────────────────────────────────── */
 .transition-luxury {
-  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 450ms cubic-bezier(0.4, 0, 0.2, 1);
 }
